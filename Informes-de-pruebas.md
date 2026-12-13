@@ -3,6 +3,7 @@
 - **Paso 3 (implementación de las pruebas):** Pareja 3 — Diego y Ángel.
 - **Diseño de los casos (paso 2):** Pareja 2 — Pablo Menchén y Pablo Santillana: [`ISO2-2026-GrupoC05-Testing-P1.pdf`](https://github.com/oscarpl06/ISO2-2026-GrupoC05-Testing-P1/blob/develop/docs/ISO2-2026-GrupoC05-Testing-P1.pdf).
 - **Rama de pruebas:** `hotfix/paso3-pruebas`, creada desde `main`. Sube la versión del `pom.xml` a `1.0.1` y se integra en `main` (PR [#6](https://github.com/oscarpl06/ISO2-2026-GrupoC05-Testing-P1/pull/6)) y en `develop` (PR [#7](https://github.com/oscarpl06/ISO2-2026-GrupoC05-Testing-P1/pull/7)), como en git flow.
+- **Ejecución de este informe:** `mvn clean verify site` el 13/12/2026 a las 20:00, sobre el commit [`8256c8c`](https://github.com/oscarpl06/ISO2-2026-GrupoC05-Testing-P1/commit/8256c8c628588b2e3d850a1845fd748134a1fa83) de la rama `hotfix/paso3-pruebas` (JDK 25, Maven 3.9.16).
 - **Integración continua:** GitHub Actions (`mvn -B verify`, JDK 21) termina en ✅ *success* en la rama y en los dos PR.
 
 ---
@@ -27,7 +28,7 @@ mvn clean verify        # ejecuta las pruebas y falla si la cobertura de líneas
 mvn clean verify site   # además genera los informes HTML
 ```
 
-- Surefire: `target/surefire-reports/` (y `target/site/surefire-report.html` con `site`).
+- Surefire: `target/surefire-reports/` (y `target/site/surefire.html` con `site`).
 - JaCoCo: `target/site/jacoco/index.html` (y `target/site/jacoco/jacoco.csv`).
 - La integración continua publica los dos informes como artefacto `informes` de cada ejecución.
 
@@ -69,6 +70,10 @@ Comando ejecutado: `mvn clean verify`
 
 **Resultado:** `BUILD SUCCESS` (100 % de pruebas superadas).
 
+Captura de `target/site/surefire.html` (commit `8256c8c`, 13/12/2026):
+
+![Informe de Surefire](https://raw.githubusercontent.com/wiki/oscarpl06/ISO2-2026-GrupoC05-Testing-P1/images/surefire.png)
+
 ## 5. Resultados de cobertura (JaCoCo 0.8.14)
 
 | Clase | Instrucciones | Ramas | Líneas | Complejidad | Métodos |
@@ -87,6 +92,10 @@ Comando ejecutado: `mvn clean verify`
 | `Main` | 100 % (20/20) | — | 100 % (4/4) | 100 % (1/1) | 100 % (1/1) |
 | **Total del proyecto** | **100 %** (404/404) | **100 %** (20/20) | **100 %** (116/116) | **100 %** (43/43) | **100 %** (33/33) |
 
+Captura de `target/site/jacoco/index.html` (commit `8256c8c`, 13/12/2026):
+
+![Informe de JaCoCo](https://raw.githubusercontent.com/wiki/oscarpl06/ISO2-2026-GrupoC05-Testing-P1/images/jacoco.png)
+
 ### Conclusiones de cobertura
 
 - Se supera el umbral mínimo del **80 %** exigido en el enunciado: 100 % de líneas, ramas, instrucciones y métodos.
@@ -98,8 +107,9 @@ Comando ejecutado: `mvn clean verify`
 1. **Rama `hotfix/paso3-pruebas` desde `main`**, como pide el enunciado. Como en git flow, el hotfix sube la versión (de `0.1.0-SNAPSHOT` a `1.0.1`, porque la versión publicada en `main` es la 1.0.0) y se integra en `main` y en `develop`.
 2. **Pruebas parametrizadas** (`@ParameterizedTest` + `@CsvSource`): cada fila de la tabla del paso 2 es una línea del CSV, así se puede comparar directamente con el PDF.
 3. **Se han programado todos los conjuntos**, no solo los recomendados (EU y MC). El coste es bajo con pruebas parametrizadas, y así queda comprobado también el pairwise.
-4. **Consola con dobles de prueba:** `AplicacionAparcamiento` se prueba con implementaciones falsas de `EntradaDatos` y `SalidaDatos` y un `Clock.fixed(...)`, sin teclado ni reloj real.
-5. **JaCoCo 0.8.12 → 0.8.14:** la 0.8.12 no reconoce las clases de JDK 24 o 25 y llena el log de avisos si se ejecuta con un JDK reciente. El proyecto sigue compilando para Java 21.
+4. **Mensajes de las excepciones:** en los casos inválidos, además del tipo de excepción y de `getCampo()`, se comprueba el mensaje con `assertEquals(..., e.getMessage())`, copiando el texto de `FechaNulaException` y `SalidaAnteriorAEntradaException`.
+5. **Consola con dobles de prueba:** `AplicacionAparcamiento` se prueba con implementaciones falsas de `EntradaDatos` y `SalidaDatos` y un `Clock.fixed(...)`, sin teclado ni reloj real.
+6. **JaCoCo 0.8.12 → 0.8.14:** la 0.8.12 no reconoce las clases de JDK 24 o 25 y llena el log de avisos si se ejecuta con un JDK reciente. El proyecto sigue compilando para Java 21.
 
 ## 7. Comprobación de que las pruebas detectan errores
 
