@@ -25,7 +25,7 @@ El resto de decisiones (minutos completos, tope por bloques de 24 h, `BigDecimal
 |------|------------|--------|
 | 1 | Código Maven en `develop` → `main` (PR [#2](https://github.com/oscarpl06/ISO2-2026-GrupoC05-Testing-P1/pull/2) y [#3](https://github.com/oscarpl06/ISO2-2026-GrupoC05-Testing-P1/pull/3)) | ✅ Hecho |
 | 2 | [`ISO2-2026-GrupoC05-Testing-P1.pdf`](https://github.com/oscarpl06/ISO2-2026-GrupoC05-Testing-P1/blob/develop/docs/ISO2-2026-GrupoC05-Testing-P1.pdf) (PR [#5](https://github.com/oscarpl06/ISO2-2026-GrupoC05-Testing-P1/pull/5)) | ✅ Hecho |
-| 3 | Rama `hotfix/paso3-pruebas`: 128 pruebas, 0 fallos, 100 % de cobertura ([Informes de pruebas](Informes-de-pruebas)). PR a `main` [#6](https://github.com/oscarpl06/ISO2-2026-GrupoC05-Testing-P1/pull/6) y a `develop` [#7](https://github.com/oscarpl06/ISO2-2026-GrupoC05-Testing-P1/pull/7) | ✅ Hecho (PR pendientes de fusionar) |
+| 3 | Rama `hotfix/paso3-pruebas`: 128 pruebas, 0 fallos, 100 % de cobertura ([Informes de pruebas](Informes-de-pruebas)). PR a `main` [#6](https://github.com/oscarpl06/ISO2-2026-GrupoC05-Testing-P1/pull/6) y a `develop` [#7](https://github.com/oscarpl06/ISO2-2026-GrupoC05-Testing-P1/pull/7) | ✅ Hecho (PR #6 y #7 fusionados el 14/12/2026) |
 
 ## Enlaces
 
@@ -37,7 +37,7 @@ El resto de decisiones (minutos completos, tope por bloques de 24 h, `BigDecimal
 
 ## Ramas y versiones
 
-- `main`: versiones publicadas. Versión 1.0.0 (PR #3). Con el hotfix del paso 3 pasa a **1.0.1** (el `pom.xml` de `main` todavía dice `0.1.0-SNAPSHOT`; el hotfix lo corrige).
+- `main`: versiones publicadas. Versión 1.0.0 (PR #3) y, con el hotfix del paso 3 (PR #6), versión **1.0.1** (`pom.xml` en `1.0.1`).
 - `develop`: integración del código.
 - `feature/…`: cada cambio entra en `develop` mediante pull request.
 - `hotfix/paso3-pruebas`: pruebas del paso 3. Sale de `main` y se integra en `main` y en `develop` (git flow).
